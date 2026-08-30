@@ -1,0 +1,69 @@
+<div
+  id="tsparticles"
+  class="flex justify-center items-center h-screen"
+  style="background-image: url(/system/assets/img2.jpg); background-repeat: no-repeat; background-size: cover; background-position: center;"
+>
+  <!-- Card -->
+  <div
+    ngmMotion
+    [initial]="{ opacity: 0, y: 50 }"
+    [animate]="{ opacity: 1, y: 0 }"
+    [transition]="{
+      type: 'spring',
+      stiffness: 500,
+      damping: 50
+    }"
+    class="card w-90 shadow-2xl p-8 space-y-4 bg-white rounded-2xl"
+  >
+    <!-- Card Header -->
+    <div class="card-header">
+      <div class="space-y-4">
+        <div class="flex justify-center items-center">
+          <img src="/assets/logo.png" alt="logo" />
+        </div>
+        <h3 class="text-center text-2xl font-bold">Iniciar Sesión</h3>
+        <p class="text-justify text-base font-light">Ingrese sus credenciales para acceder a su cuenta.</p>
+      </div>
+    </div>
+    <!-- Card Header -->
+    <!-- Card Body -->
+    <div class="card-body p-0 m-0">
+      <form method="post" class="w-full space-y-4" [formGroup]="formLogin" (submit)="handleSubmit()">
+        <!-- InputText Email -->
+        <div class="space-y-2 w-full">
+          <input type="text" id="username" name="username" class="input input-bordered w-full" placeholder="Nombre de Usuario" formControlName="username" autocomplete="off" required>
+          @if (formLogin.get('username')?.touched && formLogin.get('username')?.hasError('required')) {
+            <span class="text-error">El campo es requerido</span>
+          }
+        </div>
+
+        <!-- InputText Password -->
+        <div class="space-y-2 w-full">
+          <div class="join w-full">
+           <input [type]="togglePw() ? 'text' : 'password'" id="password" name="password" class="input input-bordered w-full" placeholder="Contraseña" formControlName="password" autocomplete="off" required>
+           <button ngmMotion [whileHover]="{ scale: 1.1, rotate: 0 }" type="button" class="btn btn-neutral" (click)="toggle()">
+             <i [class]="togglePw() ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+           </button>
+          </div>
+          @if (formLogin.get('password')?.touched && formLogin.get('password')?.hasError('required')) {
+            <span class="text-error">El campo es requerido</span>
+          }
+        </div>
+        <!-- <div class="space-y-2">
+        </div> -->
+
+        <!-- Button Submit -->
+        <button
+          ngmMotion
+          [whileHover]="{ scale: 1.1, rotate: 0 }"
+          type="submit"
+          class="btn btn-neutral w-full"
+        >
+          Iniciar Sesión
+        </button>
+      </form>
+    </div>
+    <!-- Card Body -->
+  </div>
+  <!-- Card -->
+</div>

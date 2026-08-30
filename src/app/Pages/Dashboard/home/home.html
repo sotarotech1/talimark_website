@@ -1,0 +1,15 @@
+<div class="p-4 flex justify-center items-center">
+
+    <div ngmMotion [whileHover]="{ scale: 1.05, rotate: 0 }" [whileTap]="{ scale: 0.9, rotate: -5 }" [transition]="{ type: 'spring', stiffness: 400, damping: 17 }" class="card bg-gray-700 w-96">
+        <div class="card-header p-4">
+            <h3 class="text-xl text-white text-center font-bold">Catalogo Talimark</h3>
+        </div>
+        <div class="card-body">
+            <img src="/system/assets/catalogo-v2503.png" class="[mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)] rounded-xl" alt="catalogo-v2503" />
+            <div class="p-4">
+                <button ngmMotion [whileHover]="{ scale: 1.1, rotate: 0 }" type="button" class="btn btn-neutral w-full" (click)="downloadPDF()">Descargar Catalogo</button>
+            </div>
+        </div>
+    </div>
+
+</div>
